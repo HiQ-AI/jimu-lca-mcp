@@ -19,7 +19,6 @@ for name in jimu-lca-darwin-arm64 checksums.txt install.sh; do
     --body "$WORK/$name" --if-none-match '*' \
     --cache-control 'public,max-age=31536000,immutable' >/dev/null
 done
-# Only the stable installer follows the new release.
 "${AWS[@]}" s3api put-object --bucket "$BUCKET" --key "$ROOT/install.sh" \
   --body "$WORK/install.sh" --content-type 'text/plain; charset=utf-8' \
   --cache-control 'public,max-age=300' >/dev/null
