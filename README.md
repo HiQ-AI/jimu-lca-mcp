@@ -120,8 +120,8 @@ It makes no real business API calls or writes.
 After merge, tag the verified commit `cli-v0.2.2`. The release workflow builds and
 checks the native binary. `bash scripts/mirror-to-cdn.sh cli-v0.2.2 AWS_PROFILE`
 mirrors those verified assets using the existing bucket/distribution, with
-conditional creation rather than overwriting historical objects. This first
-release also creates the stable installer. Verify the actual CDN installation
+conditional creation for versioned assets. Only the stable installer is updated.
+Verify the actual CDN installation
 in a fresh HOME and a system-only PATH without Node/npm/Bun, then execute help,
 version and the bounded existing command. Build/CI success alone is not that
 installation evidence.

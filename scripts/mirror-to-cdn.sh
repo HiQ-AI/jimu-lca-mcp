@@ -19,9 +19,9 @@ for name in jimu-lca-darwin-arm64 checksums.txt install.sh; do
     --body "$WORK/$name" --if-none-match '*' \
     --cache-control 'public,max-age=31536000,immutable' >/dev/null
 done
-# This first release creates the stable installer without replacing an old one.
+# Only the stable installer follows the new release.
 "${AWS[@]}" s3api put-object --bucket "$BUCKET" --key "$ROOT/install.sh" \
-  --body "$WORK/install.sh" --if-none-match '*' --content-type 'text/plain; charset=utf-8' \
+  --body "$WORK/install.sh" --content-type 'text/plain; charset=utf-8' \
   --cache-control 'public,max-age=300' >/dev/null
 DIST=$("${AWS[@]}" cloudfront list-distributions --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, 'download.hiq.earth')].Id" --output text)
 [ -n "$DIST" ] && [ "$DIST" != None ] || { printf '%s\n' 'Download distribution not found' >&2; exit 1; }
