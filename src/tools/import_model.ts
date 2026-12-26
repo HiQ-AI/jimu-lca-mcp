@@ -28,9 +28,9 @@ export const importModel: ToolDef<typeof Args, unknown> = {
   inputSchema: Args,
   annotations: { destructiveHint: true, idempotentHint: false },
   async handler(args, ctx) {
+    const { bytes, filename } = await resolveFileInput(args);
     const bearer = await getMemberToken(ctx);
     const base = resolveManagerBaseUrl(ctx.baseUrl);
-    const { bytes, filename } = await resolveFileInput(args);
 
     const form = new FormData();
     form.append("caseId", args.case_id);
@@ -59,5 +59,5 @@ export const importModel: ToolDef<typeof Args, unknown> = {
     }
     return json.data ?? { ok: true, message: json.message };
   },
-  cli: { summary: "Import a whole model from a template .xlsx (one-shot build)." },
+  cli: { summary: "Import a model .xlsx using exactly one of --file-path or --file-base64." },
 };

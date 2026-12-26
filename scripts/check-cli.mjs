@@ -13,6 +13,7 @@ const directory = await mkdtemp(join(tmpdir(), 'jimu-cli-check-'));
 const requests = [];
 const server = createServer((request, response) => {
   requests.push(`${request.method} ${request.url}`);
+  if (request.method === 'POST' && request.url === '/lca/v3/editElements') return response.end();
   const data = request.url === '/lca/v3/getAllUnits'
     ? [{ name: 'mass', unitList: [{ id: 'unit-fixture', name: 'kg', conversionFactor: '1', isStandard: 1 }] }]
     : request.url === '/lca/v3/getAllocationVersions'
@@ -44,7 +45,11 @@ try {
   const result = JSON.parse((await run(bindingArgs, { JIMU_LCA_BRIDGE_DB: path })).stdout);
   assert.deepEqual(result, { bound: [], unresolved: [{ element_id: 'flow-fixture', dataset_key: '00000000-0000-0000-0000-000000000000' }], save_result: null });
   await assert.rejects(run(bindingArgs), (error) => error.code === 1 && /local bridge not provisioned/.test(error.stderr));
-  assert.deepEqual(requests, ['GET /lca/v3/getAllUnits', 'GET /lca/v3/getAllocationVersions']);
+  await assert.rejects(run(['import-model', '--case-id', 'fixture', '--file-path', 'model.xlsx', '--file-base64', 'YQ==']),
+    (error) => error.code === 3 && /exactly one/.test(error.stderr));
+  const edit = await run(['edit-data-items', '--edits', JSON.stringify([{ id: 'fixture', val: 1 }])]);
+  assert.deepEqual(JSON.parse(edit.stdout), { ok: true });
+  assert.deepEqual(requests, ['GET /lca/v3/getAllUnits', 'GET /lca/v3/getAllocationVersions', 'POST /lca/v3/editElements']);
   console.log(JSON.stringify({ version, help: true, units: 'loopback-fixture', bridge: 'real-sqlite-query', missingBridge: 'explicit-error', businessWrites: 0 }));
 } finally {
   await new Promise((done) => server.close(done));

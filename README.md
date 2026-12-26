@@ -10,7 +10,7 @@ Independent client, not affiliated with or endorsed by 易碳云 / 积木LCA. Se
 
 ## Install
 
-Current native release: **0.2.1, macOS Apple Silicon only**. No preinstalled Node,
+Native CLI: **macOS Apple Silicon only**. No preinstalled Node,
 npm, Bun, Desktop or MCP server is required. One command installs the executable
 and prepares its local binding resource:
 
@@ -113,10 +113,12 @@ node scripts/check-cli.mjs build/native/jimu-lca-darwin-arm64
 
 The bounded check runs help/version, existing `get-units` against a loopback
 fixture, a real SQLite query through `bind-backgrounds-local`, and missing-bridge
-rejection. It makes no real business API calls or writes.
+rejection. It also checks that conflicting import sources fail locally and an
+empty edit response yields a JSON acknowledgement after a single loopback POST.
+It makes no real business API calls or writes.
 
-After merge, tag the verified commit `cli-v0.2.1`. The release workflow builds and
-checks the native binary. `bash scripts/mirror-to-cdn.sh cli-v0.2.1 AWS_PROFILE`
+After merge, tag the verified commit `cli-v0.2.2`. The release workflow builds and
+checks the native binary. `bash scripts/mirror-to-cdn.sh cli-v0.2.2 AWS_PROFILE`
 mirrors those verified assets using the existing bucket/distribution, with
 conditional creation rather than overwriting historical objects. This first
 release also creates the stable installer. Verify the actual CDN installation

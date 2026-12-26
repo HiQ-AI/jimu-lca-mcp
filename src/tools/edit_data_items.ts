@@ -32,7 +32,8 @@ export const editDataItems: ToolDef<typeof Args, unknown> = {
       ...(e.unit_id !== undefined ? { unitId: e.unit_id } : {}),
       ...(e.source_id !== undefined ? { sourceId: e.source_id } : {}),
     }));
-    return await post(ctx, "/lca/v3/editElements", payload);
+    const result = await post(ctx, "/lca/v3/editElements", payload);
+    return result ?? { ok: true };
   },
   cli: {
     summary: "Batch-edit data items in a case (json array of edits).",
